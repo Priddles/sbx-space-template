@@ -29,8 +29,8 @@ kits:
   - .sbx/kit-vscode
 
   # Claude
-  - docker/sbx-kit-claude-mixin:latest
-  - docker/sbx-kit-claude-sbx-statusline:latest
+  - sbx/claude-mixin:latest
+  - sbx/claude-sbx-statusline:latest
   - .sbx/kit-claude
 
 lifecycle:
