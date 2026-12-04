@@ -43,10 +43,11 @@ run: setup
 	$(SBX_ENV) run $(SBXENV_FILES) $(ARGS)
 
 # Host setup before `run`. Double-colon so kits can add steps in their own .mk file. The checks
-# only warn, and stay silent when sbx is missing or its output isn't recognised.
+# only warn, and stay silent when sbx is missing or its output isn't recognised. stdin is /dev/null
+# because on a terminal `sbx policy ls` prompts for a policy instead, and the capture hides it.
 setup:: git-identity
 	@if command -v sbx >/dev/null 2>&1; then \
-		pol=$$(sbx policy ls 2>&1); \
+		pol=$$(sbx policy ls </dev/null 2>&1); \
 		if printf '%s\n' "$$pol" | grep -q 'not signed in'; then \
 			echo "warning: sbx is not logged in. Run: sbx login" >&2; \
 		elif printf '%s\n' "$$pol" | grep -q 'not been initialized'; then \
