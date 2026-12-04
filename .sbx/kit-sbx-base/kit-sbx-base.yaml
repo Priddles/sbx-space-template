@@ -48,6 +48,10 @@ capabilities:
               - github.com:443
               - raw.githubusercontent.com:443
             methods: [GET, HEAD]
+          # https clones and fetches POST to git-upload-pack. Pushes (git-receive-pack) stay blocked.
+          - hosts: [github.com:443]
+            methods: [POST]
+            paths: ["/*/*/git-upload-pack"]
 
   - type: com.docker.sandbox/ssh-agent@1
     optional: false

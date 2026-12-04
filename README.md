@@ -16,6 +16,7 @@ After creating a project from this template, update the places below. Each one i
 | `.devcontainer/devcontainer.json`           | Devcontainer `name`                                                     |
 | `sbx-space-template.code-workspace`         | Rename the file, and add each `src/<repo>` to `folders`                 |
 | `.sbx/kit-sbx-base/kit-sbx-base.dockerfile` | Sandbox `ENTRYPOINT` for the chosen harness (`claude remote-control` for [Remote Control](#remote-control)) |
+| `.claude/skills/final-check/SKILL.md`       | One row per repo with its quality gate command                          |
 | `tix/`, `.claude/skills/tix-plan-start`     | Delete the sample docchain, or keep the layout (see below)              |
 
 ## Quick Start

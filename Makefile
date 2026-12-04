@@ -46,13 +46,12 @@ run: setup
 # only warn, and stay silent when sbx is missing or its output isn't recognised.
 setup:: git-identity
 	@if command -v sbx >/dev/null 2>&1; then \
-		if sbx diagnose --format json 2>/dev/null | tr -d ' \n' \
-			| grep -o '{[^{}]*"id":"authentication"[^{}]*}' | grep -Eq '"status":"(fail|error)"'; then \
+		pol=$$(sbx policy ls 2>&1); \
+		if printf '%s\n' "$$pol" | grep -q 'not signed in'; then \
 			echo "warning: sbx is not logged in. Run: sbx login" >&2; \
+		elif printf '%s\n' "$$pol" | grep -q 'not been initialized'; then \
+			echo "warning: sbx has no network policy. Run: sbx policy init <allow-all|balanced|deny-all>" >&2; \
 		fi; \
-		pol=$$(sbx policy ls 2>/dev/null) && ! printf '%s\n' "$$pol" | grep -q '^default-' \
-			&& echo "warning: sbx has no network policy. Run: sbx policy init <policy>" >&2; \
-		true; \
 	fi
 
 # Flags go before the files: `sbx env exec` reads everything before `--` after them as a path.
@@ -63,21 +62,22 @@ exec:
 # Not `git clone --bare`: it sets no fetch refspec, so origin/* is never updated and every remote
 # branch becomes a local one. The fetch is the equivalent of
 # `--depth=1 --no-single-branch --filter=blob:none`.
+# Bare repos take --git-dir, not -C, which fails under safe.bareRepository=explicit.
 clone:
 	@test -n "$(URL)" || { echo "usage: make clone URL=<url> [REPO=<name>]" >&2; exit 1; }
 	@set -e; \
 	repo="$(CURDIR)/.repos/$(REPO).git"; tree="$(CURDIR)/src/$(REPO)"; \
 	if [ -e "$$repo" ] || [ -e "$$tree" ]; then echo "$(REPO) already exists" >&2; exit 1; fi; \
 	git init --quiet --bare $(if $(REF_FORMAT),--ref-format=$(REF_FORMAT)) "$$repo"; \
-	git -C "$$repo" remote add origin "$(URL)"; \
-	git -C "$$repo" config remote.origin.promisor true; \
-	git -C "$$repo" config remote.origin.partialclonefilter blob:none; \
-	git -C "$$repo" fetch --quiet --depth=1 --filter=blob:none origin; \
-	git -C "$$repo" remote set-head origin --auto >/dev/null; \
-	branch=$$(git -C "$$repo" symbolic-ref --short refs/remotes/origin/HEAD | sed 's|^origin/||'); \
-	git -C "$$repo" symbolic-ref HEAD "refs/heads/$$branch"; \
-	git -C "$$repo" worktree add --quiet --track -b "$$branch" "$$tree" "origin/$$branch"; \
-	git -C "$$repo" config --replace-all include.path ../../.gitidentity/repos.gitconfig '\.gitidentity/'
+	git --git-dir="$$repo" remote add origin "$(URL)"; \
+	git --git-dir="$$repo" config remote.origin.promisor true; \
+	git --git-dir="$$repo" config remote.origin.partialclonefilter blob:none; \
+	git --git-dir="$$repo" fetch --quiet --depth=1 --filter=blob:none origin; \
+	git --git-dir="$$repo" remote set-head origin --auto >/dev/null; \
+	branch=$$(git --git-dir="$$repo" symbolic-ref --short refs/remotes/origin/HEAD | sed 's|^origin/||'); \
+	git --git-dir="$$repo" symbolic-ref HEAD "refs/heads/$$branch"; \
+	git --git-dir="$$repo" worktree add --quiet --track -b "$$branch" "$$tree" "origin/$$branch"; \
+	git --git-dir="$$repo" config --replace-all include.path ../../.gitidentity/repos.gitconfig '\.gitidentity/'
 
 # Points the wrapper and every bare clone at their identity file in .gitidentity, writing it first
 # when GIT_NAME and GIT_EMAIL are given. Include paths are relative to the repo's config file, so
@@ -97,7 +97,7 @@ git-identity:
 	git config --replace-all include.path ../.gitidentity/wrapper.gitconfig '\.gitidentity/'; \
 	for repo in .repos/*.git; do \
 		if [ -d "$$repo" ]; then \
-			git -C "$$repo" config --replace-all include.path ../../.gitidentity/repos.gitconfig '\.gitidentity/'; \
+			git --git-dir="$$repo" config --replace-all include.path ../../.gitidentity/repos.gitconfig '\.gitidentity/'; \
 		fi; \
 	done; \
 	failed=; \

@@ -96,6 +96,25 @@ available, so its output formats stay unverified.
 `docker build --check`, but no image was built, so `make` and `node` in a non-interactive shell are
 unconfirmed. No project gate exists for this repo, so `/final-check` was not run.
 
+### End-to-end first-time setup (2026-12-04)
+
+After `sbx reset` and a full Docker prune, the Quick Start was followed in a fresh clone of the
+template, using real `sbx` v0.55.0.
+
+| Step                                     | Outcome                                                                           |
+| ---------------------------------------- | --------------------------------------------------------------------------------- |
+| `make setup` without global identity     | Pass: stops with the `make git-identity` command                                  |
+| `make setup` before `sbx login`          | Fail, then fixed: daemon down after reset, `diagnose` skips auth, no warning      |
+| `make setup` before `sbx policy init`    | Fail, then fixed: `policy ls` exits 1 with "not been initialized", no warning     |
+| `make clone`, `make run` in the app terminal | Fail, then fixed: `safe.bareRepository=explicit` breaks `git -C <bare>`       |
+| `make run ARGS=--force`                  | Pass: image builds, 10 install commands pass, shell attaches                      |
+| In sandbox: identity, gitconfig, tools, MCP | Pass: `cs`, `scc`, `chromium`, `claude`, 5 MCP servers connected                |
+| In sandbox: `git fetch` over https       | Fail, then fixed: smart HTTP POSTs to `git-upload-pack`, kit allowed GET/HEAD only |
+| `git grep -n TEMPLATE:` vs README table  | Gap fixed: `final-check` skill markers were not in the table                      |
+
+The setup checks now key off `sbx policy ls` messages only. Push over https was not exercised past
+the credential prompt. Signing in to Claude inside the sandbox was left to the user.
+
 ## Notes
 
 - Kickoff given after the open questions were answered. Workstreams A, B and D ran in parallel,

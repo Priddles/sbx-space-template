@@ -10,7 +10,7 @@ tooling, and all gitignored by the wrapper:
 - `.repos/<name>.git` — bare clone of each repository, with no working tree.
 - `src/<name>` — a worktree of that repository, initially on its default branch. Work happens here.
   `src/` may hold as many worktrees of a repository as the work needs, all cut from its bare clone
-  (`git -C .repos/<name>.git worktree add …`).
+  (`git --git-dir=.repos/<name>.git worktree add …`).
 
 Whether a `src/` worktree stays on the default branch or is switched for feature work is up to the
 user. Check its current branch rather than assuming it. When another stream is using a worktree,
