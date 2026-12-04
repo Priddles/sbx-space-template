@@ -1,3 +1,6 @@
+# Active only while an sbxenv file lists this kit, so having the directory changes nothing.
+ifneq ($(strip $(shell grep -hE '^[[:space:]]*-[[:space:]]*\.sbx/kit-claude-remote-control' $(SBXENV_FILES) 2>/dev/null)),)
+
 # Without the Remote Control setting, `claude remote-control` exits when it can't renew its
 # credential, and it also exits when logged out. The login step only runs when no token is stored.
 .PHONY: login
@@ -13,3 +16,5 @@ setup::
 login:
 	@sbx inspect $(SANDBOX) >/dev/null 2>&1 || $(SBX_ENV) create $(SBXENV_FILES) $(ARGS)
 	$(SBX_ENV) exec -it $(SBXENV_FILES) -- claude auth login
+
+endif

@@ -9,10 +9,13 @@ tooling, and all gitignored by the wrapper:
 
 - `.repos/<name>.git` — bare clone of each repository, with no working tree.
 - `src/<name>` — a worktree of that repository, initially on its default branch. Work happens here.
+  `src/` may hold as many worktrees of a repository as the work needs, all cut from its bare clone
+  (`git -C .repos/<name>.git worktree add …`).
 
 Whether a `src/` worktree stays on the default branch or is switched for feature work is up to the
-user. Check its current branch rather than assuming it, and don't switch it or add worktrees unless
-asked.
+user. Check its current branch rather than assuming it. When another stream is using a worktree,
+add a new one for your work instead of switching it. Otherwise don't switch branches or add
+worktrees unless asked.
 
 - Run git and build/test commands from inside the worktree that owns the code
   (`git -C src/<name> ...`), never from the wrapper root. A command run from the root **succeeds**
@@ -25,8 +28,12 @@ asked.
   drawing conclusions from history.
 - Treat changes as repo-local: a change in one sub-repository does not affect the others, and
   there is no single repo spanning all of them.
-- The quality gate (format, lint, test) differs per repo. Never guess it; read the repo's own
-  `CLAUDE.md`, README or task runner.
+- The quality gate (format, lint, test) differs per repo. Never guess it; resolve it through the
+  `/final-check` skill, which falls back to the repo's own `CLAUDE.md`, README or task runner.
+- The git author comes from `.gitidentity/` through an `include.path` in each repo's config, added
+  by `make clone` and `make git-identity`. A clone made any other way has none, so it commits as
+  the global identity: run `make git-identity` before its first commit, and never set
+  `user.name` or `user.email` in a repo directly.
 
 ## Code comments
 

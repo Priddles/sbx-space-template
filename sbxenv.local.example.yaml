@@ -7,9 +7,13 @@
 
 # env:
 #   TZ: Australia/Melbourne
+#   # claude.ai connectors, off by default. Also needs the `bindings` block below.
+#   ENABLE_CLAUDEAI_MCP_SERVERS: "true"
 
 # kits:
 #   - ~/my-kits/kit-extra
+#   # Remote Control (see the README's Optional Kits). Also change the Dockerfile's ENTRYPOINT.
+#   - .sbx/kit-claude-remote-control
 
 # additionalWorkspaces:
 #   - path: ~/notes
@@ -18,3 +22,13 @@
 # sandboxOptions:
 #   cpus: 8
 #   memory: 16g
+
+# claude.ai connectors need mcp-proxy.anthropic.com in the OAuth binding, or every connector fails
+# with "claude.ai rejected the session token".
+# bindings:
+#   anthropic:
+#     oauth:
+#       domains:
+#         - platform.claude.com
+#         - api.anthropic.com
+#         - mcp-proxy.anthropic.com

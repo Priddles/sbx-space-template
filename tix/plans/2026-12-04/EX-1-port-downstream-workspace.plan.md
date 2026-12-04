@@ -116,8 +116,10 @@ kits as `kit-claude`. It is not listed in `sbxenv.yaml`. _Acceptance:_ with the 
 
 **3.2 — Make fragment.** `remote-control.mk` in the same directory adds a `setup::` step enabling
 the sbx `claude.remoteControl` setting when it is off, and a `login` target that creates the
-sandbox if needed and runs `claude auth login` in it. _Acceptance:_ deleting the directory leaves
-`make help`, `make run` and `make setup` working.
+sandbox if needed and runs `claude auth login` in it. The whole file is guarded so it is inert
+unless `sbxenv.yaml` or `sbxenv.local.yaml` lists the kit on an uncommented line. _Acceptance:_
+deleting the directory leaves `make help`, `make run` and `make setup` working, and with the
+directory present but the kit unlisted, `make -n setup` shows no Remote Control step.
 
 ## 4. `final-check` skill (D)
 
