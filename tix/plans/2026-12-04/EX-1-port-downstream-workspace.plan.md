@@ -9,7 +9,7 @@ Spec: [EX-1-port-downstream-workspace](../../specs/EX-1-port-downstream-workspac
 A downstream workspace was built from this template and has since gained
 fixes and conveniences, mixed in with project-specific setup. This plan ports the generic parts.
 
-Based on the downstream workspace `main` (`3e2a1e9`) and this repo at `main` (`898782e`). The
+Based on the downstream workspace `main` (`b2337ba`, refreshed at kickoff from `3e2a1e9`) and this repo at `main` (`898782e`). The
 downstream clone is temporary, kept in a scratch directory and never under `src/`.
 
 ### Classification of downstream changes
@@ -36,7 +36,7 @@ downstream clone is temporary, kept in a scratch directory and never under `src/
 
 **0.1 — Fetch latest and branch.** Clone the downstream workspace into a scratch directory outside
 the repo and `git fetch origin`. If its `main` has moved past `3e2a1e9`, run
-`git log --oneline 3e2a1e9..origin/main` and adjust the classification above before fanning out.
+`git log --oneline b2337ba..origin/main` and adjust the classification above before fanning out.
 In this repo, `EX-1-port-downstream-workspace` already carries the ticket key: use it as-is, only
 fast-forwarding if it is behind its upstream. Anything surprising (dirty tree, unrelated commits):
 stop and ask.

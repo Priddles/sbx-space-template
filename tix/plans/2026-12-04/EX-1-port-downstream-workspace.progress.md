@@ -9,7 +9,7 @@ Tracks task progression and decisions while implementing
 
 | #   | Workstream | Task                                                              | Status |
 | --- | ---------- | ----------------------------------------------------------------- | ------ |
-| 0.1 | —          | Fetch downstream; use ticket branch                               |        |
+| 0.1 | —          | Fetch downstream; use ticket branch                               | done   |
 | 1.1 | A          | Fix `exec` and `clone`, add optional `REF_FORMAT`                 |        |
 | 1.2 | A          | Derive `SANDBOX` from `sbxenv.yaml`                               |        |
 | 1.3 | A          | `run` depends on `setup::`; include `.sbx/*/*.mk`; warn-only `sbx` check |        |
@@ -41,6 +41,12 @@ Tracks task progression and decisions while implementing
   and moved to its Resolved questions.
 - **The optional critique round was skipped.** The plan is small and its scope is a diff the author
   has already read in full.
+
+### Kickoff
+
+- **Downstream drift checked at kickoff**: four commits since the planning ref, all ticket (`tix/`)
+  work. No shared file changed, so the classification is unchanged and the planning ref moved to
+  `b2337ba`.
 
 ## Insights
 
