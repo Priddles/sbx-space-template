@@ -4,3 +4,6 @@ sbxenv.local.yaml
 # Sub-repositories: bare clones and their worktrees (see `make clone`)
 /.repos/
 /src/
+
+# Git identity written by `make git-identity`
+/.gitidentity/*.local.gitconfig

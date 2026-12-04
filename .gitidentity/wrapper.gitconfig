@@ -1,0 +1,6 @@
+# Git identity for the wrapper repo, set by `make git-identity` in wrapper.local.gitconfig
+# (git-ignored).
+
+# Must stay last so the local file wins. Git skips it when the file doesn't exist.
+[include]
+	path = wrapper.local.gitconfig

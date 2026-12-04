@@ -10,10 +10,10 @@ Tracks task progression and decisions while implementing
 | #   | Workstream | Task                                                              | Status |
 | --- | ---------- | ----------------------------------------------------------------- | ------ |
 | 0.1 | —          | Fetch downstream; use ticket branch                               | done   |
-| 1.1 | A          | Fix `exec` and `clone`, add optional `REF_FORMAT`                 |        |
-| 1.2 | A          | Derive `SANDBOX` from `sbxenv.yaml`                               |        |
-| 1.3 | A          | `run` depends on `setup::`; include `.sbx/*/*.mk`; warn-only `sbx` check |        |
-| 1.4 | A          | Git identity: `.gitidentity`, `make git-identity`, `.gitignore`   |        |
+| 1.1 | A          | Fix `exec` and `clone`, add optional `REF_FORMAT`                 | done   |
+| 1.2 | A          | Derive `SANDBOX` from `sbxenv.yaml`                               | done   |
+| 1.3 | A          | `run` depends on `setup::`; include `.sbx/*/*.mk`; warn-only `sbx` check | done   |
+| 1.4 | A          | Git identity: `.gitidentity`, `make git-identity`, `.gitignore`   | done   |
 | 2.1 | B          | Base image: `make`, `~/.local/bin` on PATH, nvm in persistent env | done   |
 | 3.1 | C          | Remote Control kit definition                                     |        |
 | 3.2 | C          | Remote Control `*.mk` (setup step, `login`)                       |        |
@@ -57,6 +57,13 @@ Tracks task progression and decisions while implementing
   some shells, so an exported one would silently become the identity.
 - In a `set -e` shell recipe, `[ -d x ] && cmd` as the last statement of a loop aborts the recipe
   when the test fails. Use `if`.
+
+- **The `sbx` check guesses `sbx`'s output.** It warns on an `authentication` check whose status is
+  `fail` or `error`, and when `sbx policy ls` succeeds with no `default-` rule. Both are untested
+  against a real `sbx`, so confirm them on a host.
+- A `make` recipe test harness must keep a line's trailing backslash: `make` hands it to the shell,
+  which treats it as a continuation. Stripping it makes a line starting with `|` a syntax error
+  that real `make` would not hit.
 
 ## Verification
 
