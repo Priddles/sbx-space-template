@@ -46,6 +46,7 @@ FROM buildpack-deps:trixie-curl AS base
         less \
         locales \
         lsof \
+        make \
         man-db \
         manpages \
         manpages-dev \
@@ -146,6 +147,10 @@ FROM base AS user
         /home/${USERNAME}/.ssh \
         /home/${USERNAME}/workspace
 
+    # Claude Code and `uv tool`/pipx install commands here; Debian's ~/.profile only adds it to PATH
+    # for login shells.
+    ENV PATH=/home/${USERNAME}/.local/bin:${PATH}
+
     # Install nvm and node
     RUN curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v${NVM_VERSION}/install.sh | bash
 
@@ -172,7 +177,11 @@ FROM user AS sandbox
             | tee /etc/profile.d/sandbox-persistent.sh /home/${USERNAME}/.bashrc.sandbox >/dev/null \
         && cat /home/${USERNAME}/.bashrc.sandbox >> /etc/bash.bashrc \
         && cat /home/${USERNAME}/.bashrc.sandbox >> /home/${USERNAME}/.bashrc \
-        && rm /home/${USERNAME}/.bashrc.sandbox
+        && rm /home/${USERNAME}/.bashrc.sandbox \
+        && printf '%s\n' \
+            'export NVM_DIR="$HOME/.nvm"' \
+            '[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"' \
+            >> /etc/sandbox-persistent.sh
     USER ${USERNAME}
     ENV BASH_ENV=/etc/sandbox-persistent.sh \
         CLAUDE_ENV_FILE=/etc/sandbox-persistent.sh

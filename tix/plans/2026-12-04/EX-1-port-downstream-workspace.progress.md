@@ -14,7 +14,7 @@ Tracks task progression and decisions while implementing
 | 1.2 | A          | Derive `SANDBOX` from `sbxenv.yaml`                               |        |
 | 1.3 | A          | `run` depends on `setup::`; include `.sbx/*/*.mk`; warn-only `sbx` check |        |
 | 1.4 | A          | Git identity: `.gitidentity`, `make git-identity`, `.gitignore`   |        |
-| 2.1 | B          | Base image: `make`, `~/.local/bin` on PATH, nvm in persistent env |        |
+| 2.1 | B          | Base image: `make`, `~/.local/bin` on PATH, nvm in persistent env | done   |
 | 3.1 | C          | Remote Control kit definition                                     |        |
 | 3.2 | C          | Remote Control `*.mk` (setup step, `login`)                       |        |
 | 4.1 | D          | Generic `final-check` skill                                       |        |
