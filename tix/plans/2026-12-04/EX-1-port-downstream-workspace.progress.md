@@ -12,7 +12,7 @@ Tracks task progression and decisions while implementing
 | 0.1 | —          | Fetch downstream; use ticket branch                               |        |
 | 1.1 | A          | Fix `exec` and `clone`, add optional `REF_FORMAT`                 |        |
 | 1.2 | A          | Derive `SANDBOX` from `sbxenv.yaml`                               |        |
-| 1.3 | A          | `run` depends on `setup::`; include `.sbx/*/*.mk`                 |        |
+| 1.3 | A          | `run` depends on `setup::`; include `.sbx/*/*.mk`; warn-only `sbx` check |        |
 | 1.4 | A          | Git identity: `.gitidentity`, `make git-identity`, `.gitignore`   |        |
 | 2.1 | B          | Base image: `make`, `~/.local/bin` on PATH, nvm in persistent env |        |
 | 3.1 | C          | Remote Control kit definition                                     |        |
@@ -36,6 +36,9 @@ Tracks task progression and decisions while implementing
   findings are folded into it.
 - **The docchain is generic.** The downstream ticket skill carries a tracker key format and
   project rules. The template's `/tix-plan-start` keeps the chain mechanics and drops the rest.
+- **Open questions answered before kickoff** (opt-in Remote Control, no optional cloud kits, and
+  `setup` warns about a missing `sbx` login or policy instead of fixing it). Folded into the plan
+  and moved to its Resolved questions.
 - **The optional critique round was skipped.** The plan is small and its scope is a diff the author
   has already read in full.
 

@@ -27,7 +27,7 @@ downstream clone is temporary, kept in a scratch directory and never under `src/
 | `final-check` skill                                                | Port, empty table | The capture-exit-code and autofix-diff guidance is generic. The gate table is not            |
 | Layout guidance in `CLAUDE.md` (several worktrees per repo)        | Port            | Generic                                                                                        |
 | AWS CLI, gcloud, uv, yarn, `kit-aws`, `kit-buildcode`, `.aws/config` | Leave out     | Provider- and client-specific                                                                  |
-| `sbx policy init deny-all`, `sbx login` check in `setup`           | Leave out       | Changes host-wide policy and adds a `jq` prerequisite. `sbx` prompts for what it needs         |
+| `sbx login` and `sbx policy init deny-all` in `setup`              | Port as checks  | Running them changes host-wide state. `setup` only warns when either looks missing             |
 | Atlassian `allowedMcpServers`, commit/PR attribution removal       | Leave out       | Personal or project policy                                                                     |
 | Pinned Node and Yarn, dropped checksums for `scc` and `cs`         | Leave out       | Template keeps `lts/*` and the stronger checksum verification                                  |
 | `tix/`, Herdr, push-disabled repo, Windows VM notes, `docs/`       | Leave out       | One team's workflow and environment                                                            |
@@ -70,6 +70,13 @@ _Acceptance:_ renaming the sandbox in `sbxenv.yaml` is the only edit needed for 
 step in the shared Makefile is `git-identity`, so kits can add steps without editing it. The
 Makefile includes `.sbx/*/*.mk` when present. _Acceptance:_ with no `.mk` files, `make run` still
 parses and runs.
+
+`setup` also runs a read-only host check: it warns, without failing or changing anything, when
+`sbx` looks logged out or has no network policy, and says which command fixes it. The check must
+not need a tool beyond `sbx` and POSIX utilities (no `jq`), and stays silent when `sbx` is absent
+or its output isn't recognised, so it can't block a run. _Acceptance:_ with a logged-out `sbx` the
+warning names `sbx login` and `make run` still proceeds; with a logged-in, policied `sbx` there is
+no output.
 
 **1.4 — Git identity.** `.gitidentity/wrapper.gitconfig` and `repos.gitconfig` hold no identity,
 only an include of their `*.local.gitconfig` sibling, which is git-ignored. `make git-identity`
@@ -124,7 +131,8 @@ file. _Acceptance:_ no repo name, tracker key or cloud tool appears in the file.
 
 **5.1 — README quick start.** Open with a numbered checklist of what the user must provide, in
 order: install Docker Sandboxes, set a git identity (nothing to do if the global one exists), fill
-the `TEMPLATE:` markers, clone repos, `make run`. Link each to its detail section. _Acceptance:_ a
+the `TEMPLATE:` markers, clone repos, `make run`. Link each to its detail section. Note that
+`sbx login` and a network policy are needed, and that `make run` warns if either is missing. _Acceptance:_ a
 reader needs nothing outside the checklist to reach a running sandbox.
 
 **5.2 — README sections.** Add Git Identity and Optional Kits (Remote Control, connectors), and
@@ -158,7 +166,8 @@ extract each recipe's shell body and run it in a throwaway repo. In either case:
 1. The identity flow in 1.4, including all four cases and a worktree.
 2. `clone` with and without `REF_FORMAT`, from a directory other than the repo root.
 3. `make -n run` with and without the Remote Control kit directory present.
-4. `sbx env plan` before and after the work: no difference unless a kit is opted in.
+4. `sbx env plan` before and after the work: no difference unless a kit is opted in. Run
+   `make setup` logged out and logged in, per 1.3.
 5. `git grep` for the downstream owner's name and email, the client's name and domain, and the
    cloud account ID and SSO URL (take them from the downstream's identity and cloud config files)
    finds no match anywhere in the repo.
@@ -171,15 +180,14 @@ extract each recipe's shell body and run it in a throwaway repo. In either case:
    rather than commit as nobody.
 2. **Should reftable be on by default?** → **No.** It needs git 2.45 and only fixes a
    repository-specific problem. It became the opt-in `REF_FORMAT`.
+3. **Should Remote Control be an opt-in kit, or left out entirely?** → **Opt-in kit.** Workstream C
+   stands as planned.
+4. **Should the template offer optional AWS, gcloud or uv kits?** → **Not yet.** They stay left
+   out.
+5. **Should `make setup` run `sbx login` and `sbx policy init`?** → **No, but it checks for them.**
+   `setup` stays read-only and only warns when either looks missing, without needing `jq`. This
+   changed 1.3, 5.1 and the verification list, and the classification row for it.
 
 ## Open questions
 
-1. **Should Remote Control be an opt-in kit, or left out of the template entirely?** Recommend opt-in:
-   it is the most Claude-specific piece and the one most likely to be wanted again, and the
-   `*.mk` mechanism keeps it from touching the shared Makefile.
-2. **Should the template offer optional AWS, gcloud or uv kits in generic form?** Recommend not
-   yet: each needs config the template cannot guess, which cuts against zero-config. Revisit if a
-   second project asks.
-3. **Should `make setup` also run `sbx login` and `sbx policy init`?** Recommend not: both touch
-   host-wide state, and the first adds a `jq` prerequisite. The checklist can mention them
-   instead.
+None.
