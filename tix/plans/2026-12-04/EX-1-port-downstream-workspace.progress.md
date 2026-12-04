@@ -17,7 +17,7 @@ Tracks task progression and decisions while implementing
 | 2.1 | B          | Base image: `make`, `~/.local/bin` on PATH, nvm in persistent env | done   |
 | 3.1 | C          | Remote Control kit definition                                     |        |
 | 3.2 | C          | Remote Control `*.mk` (setup step, `login`)                       |        |
-| 4.1 | D          | Generic `final-check` skill                                       |        |
+| 4.1 | D          | Generic `final-check` skill                                       | done   |
 | 5.1 | E          | README quick start checklist                                      |        |
 | 5.2 | E          | README: identity, optional kits, `REF_FORMAT`, deletion markers   |        |
 | 5.3 | E          | `CLAUDE.md` layout, identity and sample docchain section          |        |
