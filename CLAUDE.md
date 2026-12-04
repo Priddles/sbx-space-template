@@ -98,3 +98,30 @@ missing ones.
   - **Opus** is never used for subagents. It is the main session only.
   - When unsure, pick Sonnet. Escalate a Haiku result that is incomplete or wrong to Sonnet, do not
     retry it on Haiku.
+
+## Tix documentation chain (spec → plan → progress)
+
+<!-- TEMPLATE: Sample docchain. Delete this whole section with `tix/` and `.claude/skills/tix-plan-start` (see README). -->
+
+Non-trivial work lives in three tiers under `tix/`, committed to the wrapper repo only and never to
+a `src/*` repo:
+
+- **Spec**: `tix/specs/<group>/<TICKET>-<slug>.spec.md`. Intent: goal, requirements, exemptions.
+  Not prescriptive about how.
+- **Plan**: `tix/plans/<YYYY-MM-DD>/<TICKET>-<slug>.plan.md`. Strategy as objectives, acceptance
+  criteria and illustrative pseudocode, never ready-to-paste code. Has a `## 0. Sync and branch`
+  section and a `## Workstreams` table of parallel-runnable slices with non-overlapping file scope.
+- **Progress**: the sibling `.progress.md`. A live log: task table, repos touched, decisions,
+  insights, verification, notes.
+
+Use `/tix-plan-start` to file a plan before any source change. It owns the layout and naming.
+
+- **Implementation starts only on an explicit kickoff** ("implement the plan", "go"). Filing a plan
+  and answering its questions are edits to the document, not a kickoff.
+- **Keep the progress file live.** Tick tasks the moment they finish and append to `## Decisions`
+  and `## Insights` as they happen. When implementation deviates, record it in the progress file
+  first, then revise the plan, and touch the spec only if intent changed.
+- `## Verification` records what was actually run and its outcome, including failures that were
+  already there.
+- **Fan out by workstream** when several are unblocked: one `Agent` call each, in one message,
+  following the model policy above, each briefed with its owned files and "commit only these".

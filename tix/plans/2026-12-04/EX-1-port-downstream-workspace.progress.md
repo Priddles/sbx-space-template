@@ -1,0 +1,59 @@
+# EX-1-port-downstream-workspace Progress Log
+
+<!-- TEMPLATE: Sample docchain, a real use case of spec → plan → progress. Delete `tix/` (see README). -->
+
+Tracks task progression and decisions while implementing
+[`EX-1-port-downstream-workspace.plan.md`](./EX-1-port-downstream-workspace.plan.md).
+
+## Tasks
+
+| #   | Workstream | Task                                                              | Status |
+| --- | ---------- | ----------------------------------------------------------------- | ------ |
+| 0.1 | —          | Fetch downstream; use ticket branch                               |        |
+| 1.1 | A          | Fix `exec` and `clone`, add optional `REF_FORMAT`                 |        |
+| 1.2 | A          | Derive `SANDBOX` from `sbxenv.yaml`                               |        |
+| 1.3 | A          | `run` depends on `setup::`; include `.sbx/*/*.mk`                 |        |
+| 1.4 | A          | Git identity: `.gitidentity`, `make git-identity`, `.gitignore`   |        |
+| 2.1 | B          | Base image: `make`, `~/.local/bin` on PATH, nvm in persistent env |        |
+| 3.1 | C          | Remote Control kit definition                                     |        |
+| 3.2 | C          | Remote Control `*.mk` (setup step, `login`)                       |        |
+| 4.1 | D          | Generic `final-check` skill                                       |        |
+| 5.1 | E          | README quick start checklist                                      |        |
+| 5.2 | E          | README: identity, optional kits, `REF_FORMAT`, deletion markers   |        |
+| 5.3 | E          | `CLAUDE.md` layout, identity and sample docchain section          |        |
+| 5.4 | E          | `sbxenv.local.example.yaml` connectors example                    |        |
+
+## Repos touched
+
+- `.` (the wrapper itself, WS A–E), branch `EX-1-port-downstream-workspace`
+
+## Decisions
+
+### Planning
+
+- **A first implementation pass was rolled back.** It started editing before a plan existed and
+  ported by feel. The plan's classification table replaces that, and the earlier pass's useful
+  findings are folded into it.
+- **The docchain is generic.** The downstream ticket skill carries a tracker key format and
+  project rules. The template's `/tix-plan-start` keeps the chain mechanics and drops the rest.
+- **The optional critique round was skipped.** The plan is small and its scope is a diff the author
+  has already read in full.
+
+## Insights
+
+- Neither `make` nor `sbx` is installed in the planning sandbox, and `make` has no apt candidate
+  there. Shell recipes can still be exercised by extracting each recipe's body, un-escaping `$$`
+  and substituting variables. A sandbox built from the updated image has `make` (task 2.1).
+- `GIT_NAME` and `GIT_EMAIL` are used rather than `NAME` and `EMAIL`: `EMAIL` is read by git and
+  some shells, so an exported one would silently become the identity.
+- In a `set -e` shell recipe, `[ -d x ] && cmd` as the last statement of a loop aborts the recipe
+  when the test fails. Use `if`.
+
+## Verification
+
+Not started. Record each check from the plan's `## Verification` here with the command run and its
+outcome, call out environmental failures, and end with the gate from `/final-check` once it exists.
+
+## Notes
+
+- Kickoff is the user's call. Planning ends here.

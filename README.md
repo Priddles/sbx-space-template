@@ -16,6 +16,7 @@ After creating a project from this template, update the places below. Each one i
 | `.devcontainer/devcontainer.json`           | Devcontainer `name`                                                     |
 | `sbx-space-template.code-workspace`         | Rename the file, and add each `src/<repo>` to `folders`                 |
 | `.sbx/kit-sbx-base/kit-sbx-base.dockerfile` | Sandbox `ENTRYPOINT` for the chosen harness                             |
+| `tix/`, `.claude/skills/tix-plan-start`     | Delete the sample docchain, or keep the layout (see below)              |
 
 ## Quick Start
 
@@ -40,6 +41,7 @@ ssh $SANDBOX_NAME.sbx # TEMPLATE: Fill with final sandbox name
 | `.repos`        | Bare clones of the project's repositories (ignored)  |
 | `.sbx`          | Docker sandbox kits                                  |
 | `src`           | One worktree per repository (ignored)                |
+| `tix`           | Sample docchain: spec, plan and progress (deletable) |
 | `CLAUDE.md`     | Workspace-wide guidance for the coding assistant     |
 | `Makefile`      | Workspace commands and `sbx env` wrappers            |
 
@@ -102,6 +104,23 @@ whenever it exists. Maps merge by key, lists append and later scalars win.
 
 Pass extra `sbx` flags with `ARGS`, e.g. `make run ARGS="--force --env-arg gitconfig=/x"` and
 `make exec CMD="npm test"`. Passing file paths makes `sbx` skip `~/.sbxenv.yaml`.
+
+## Sample Docchain
+
+<!-- TEMPLATE: Sample docchain. Delete this section with `tix/` (see First Time Setup). -->
+
+`tix/` holds a real use case of the spec → plan → progress chain that `CLAUDE.md` describes: the
+work of bringing a downstream workspace's improvements back into this template. Read it to see
+what each file looks like, then use `/tix-plan-start` for your own work.
+
+| File                                        | Role                                                    |
+| ------------------------------------------- | ------------------------------------------------------- |
+| `tix/specs/EX-1-*/*.spec.md`                | What and why: goal, principles, requirements, exemptions |
+| `tix/plans/<date>/EX-1-*.plan.md`           | How: classified decisions, workstreams, acceptance      |
+| `tix/plans/<date>/EX-1-*.progress.md`       | Live log: tasks, decisions, insights, verification      |
+
+To remove it, delete `tix/`, `.claude/skills/tix-plan-start`, the "Tix documentation chain"
+section of `CLAUDE.md`, and this section. `git grep -n TEMPLATE:` lists each one.
 
 ## Troubleshooting
 
